@@ -104,7 +104,8 @@ img { max-width: 100%; height: auto; display: block; }
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  padding: .5rem 0;
+  padding-top: .5rem;
+  padding-bottom: .5rem;
 }
 .brand {
   display: flex;
@@ -148,13 +149,15 @@ img { max-width: 100%; height: auto; display: block; }
   border-radius: 12px;
   box-shadow: var(--shadow-lg);
   list-style: none;
-  margin: .4rem 0 0; padding: .4rem;
+  margin: 0; padding: .4rem;
   opacity: 0; visibility: hidden;
   transform: translateY(6px);
   transition: all .18s ease;
 }
 .menu > li:hover .submenu,
 .menu > li:focus-within .submenu { opacity: 1; visibility: visible; transform: translateY(0); }
+/* last dropdown opens to the left so it stays on screen */
+.menu > li:nth-last-child(2) .submenu { left: auto; right: 0; }
 .submenu a {
   display: block;
   padding: .5rem .7rem;
@@ -165,7 +168,7 @@ img { max-width: 100%; height: auto; display: block; }
 .submenu a:hover { background: var(--cream-2); color: var(--honey-dark); }
 .has-children > a::after { content: " ⌄"; color: var(--ink-soft); font-size: .85em; }
 
-.nav-toggle { display: none; background: none; border: 0; cursor: pointer; padding: .4rem; }
+.nav-toggle { display: none; background: none; border: 0; cursor: pointer; padding: .6rem; margin-right: -.6rem; }
 .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--ink); margin: 5px 0; transition: .2s; }
 
 /* ---------- Hero ---------- */
@@ -280,7 +283,7 @@ section { padding: 4rem 0; }
 .prose a { font-weight: 500; border-bottom: 1px solid transparent; }
 .prose a:hover { border-color: currentColor; }
 .figure-row { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.5rem 0; }
-.figure-row img { flex: 1 1 220px; margin: 0; max-width: 100%; object-fit: cover; }
+.figure-row img { flex: 1 1 220px; min-width: 0; margin: 0; max-width: 100%; object-fit: cover; }
 
 /* callout / contact cards */
 .callout {
@@ -348,13 +351,22 @@ section { padding: 4rem 0; }
 .credit a { color: #c9bdac; text-decoration: none; border-bottom: 1px dotted rgba(255,255,255,.3); }
 .credit a:hover { color: #fff; }
 
+/* ---------- Text fit ---------- */
+.prose { overflow-wrap: break-word; }
+.prose .contact-list, .prose .agenda, .prose .link-list { padding-left: 0; }
+.prose .card h3 { margin-top: 0; }
+.agenda .what { min-width: 0; }
+a[href^="tel:"] { white-space: nowrap; }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
   .grid-3 { grid-template-columns: 1fr; }
   .grid-2 { grid-template-columns: 1fr; }
   .hours { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
+}
 
+@media (max-width: 960px) {
   .nav-toggle { display: block; }
   .menu {
     position: absolute;
@@ -367,6 +379,10 @@ section { padding: 4rem 0; }
     padding: .6rem;
     gap: .1rem;
     display: none;
+    max-height: calc(100vh - 100%);
+    max-height: calc(100dvh - 100%);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
   .menu.open { display: flex; }
   .submenu {
@@ -377,4 +393,17 @@ section { padding: 4rem 0; }
     padding: 0;
   }
   .has-children > a::after { content: ""; }
+}
+
+@media (max-width: 600px) {
+  section { padding: 2.8rem 0; }
+  .alert-band .container { flex-direction: column; align-items: stretch; gap: .6rem; padding-top: .9rem; padding-bottom: 1rem; }
+  .alert-band .btn { justify-content: center; }
+  .site-footer li a { display: inline-block; padding: .2rem 0; }
+}
+
+@media (max-width: 359px) {
+  h1 { font-size: 1.95rem; }
+  h2 { font-size: 1.45rem; }
+  .alert-band .btn { padding-left: 1em; padding-right: 1em; }
 }
